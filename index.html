@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- SIGTUNA: första sidan för hela kommunen. Leder till områdena (varsin byggd 3D-sida).
+     Ett nytt område: lägg till en rad i OMRADEN nedan. Färgerna är Sigtunas (som site/src/sigtuna/tema.css). -->
+<html lang="sv">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sigtuna – digital trygghetsvandring (prototyp)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root { --bla:#005A99; --bla2:#2B6BAB; --ljusbla:#CFDFEE; --rosa:#B87C96; --beige:#FBF3E9; --text:#333; --text2:#555; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Open Sans', system-ui, sans-serif; color: var(--text); background: var(--beige); }
+  main { max-width: 1080px; margin: 0 auto; padding: 40px 20px 32px; }
+  .over { font-size: 12px; letter-spacing: .08em; color: var(--rosa); font-weight: 600; margin: 0 0 8px; }
+  h1 { color: var(--bla); font-size: clamp(28px, 4.5vw, 40px); line-height: 1.2; margin: 0 0 10px; }
+  .ingress { font-size: 17px; line-height: 1.6; color: var(--text2); max-width: 680px; margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  #karta { height: 440px; border-radius: 14px; border: 1px solid var(--ljusbla); background: #fff; }
+  .lista { display: flex; flex-direction: column; gap: 14px; }
+  .lista h2 { font-size: 13px; letter-spacing: .08em; color: var(--text2); font-weight: 600; margin: 0; }
+  .omrade { background: #fff; border: 1px solid var(--ljusbla); border-radius: 14px; padding: 16px 18px; transition: border-color .15s, transform .15s; }
+  .omrade:hover, .omrade:focus-within, .omrade.aktiv { border-color: var(--bla2); transform: translateY(-1px); }
+  .omrade b { display: block; color: var(--bla); font-size: 17px; margin-bottom: 4px; }
+  .omrade p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text2); }
+  .omrade .knappar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .omrade .knappar a { font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 8px; padding: 7px 12px; border: 1px solid var(--bla2); }
+  .omrade .knappar a.tur { background: var(--bla2); color: #fff; }
+  .omrade .knappar a.fritt { color: var(--bla2); background: #fff; }
+  .omrade .knappar a:hover, .omrade .knappar a:focus-visible { filter: brightness(1.1); outline: 2px solid var(--bla); outline-offset: 1px; }
+  .savetvi { margin: 24px 0 0; }
+  .savetvi a { display: inline-block; font-size: 15px; font-weight: 600; color: var(--bla2); text-decoration: none; background: #fff; border: 1px solid var(--ljusbla); border-radius: 10px; padding: 10px 14px; }
+  .savetvi a:hover, .savetvi a:focus-visible { border-color: var(--bla2); }
+  footer { margin-top: 32px; font-size: 12.5px; color: var(--text2); line-height: 1.6; }
+  .leaflet-tooltip.namn { font-family: 'Open Sans', sans-serif; font-weight: 600; color: var(--bla); border-color: var(--ljusbla); }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } #karta { height: 320px; } main { padding-top: 28px; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="over">PROTOTYP FÖR SIGTUNA KOMMUN</p>
+  <h1>Digital trygghetsvandring</h1>
+  <p class="ingress">Trygghet och planering på samma karta. Översiktsplaneraren och trygghets- och säkerhetssamordnaren kan se var deras frågor möts, och gå en trygghetsvandring i 3D.</p>
+
+  <div class="grid">
+    <div id="karta" role="img" aria-label="Karta över Sigtuna kommun med områdena markerade"></div>
+    <div class="lista">
+      <h2>VÄLJ OMRÅDE</h2>
+      <div id="kort"></div>
+    </div>
+  </div>
+
+
+  <footer>Prototyp framtagen av ICONSOF. Inte Sigtuna kommuns officiella webbplats. Bygger på öppna data från Sigtuna kommun, OpenStreetMap och offentliga dokument. Varje område visar sina källor under fliken Källor. Karta © OpenStreetMap-bidragsgivare.</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// Områdena. lokalt = adressen när sidan körs på datorn (python3 sustainable.py site <område> --port …),
+// mapp = undermappen när allt publiceras tillsammans (till exempel /marsta/).
+const OMRADEN = [
+  { id: 'marsta', namn: 'Märsta centrum och station', text: 'Stationen, centrum och de nya husen vid Sätuna. 5 stopp i trygghetsvandringen.',
+    center: [59.6225, 17.8585], bbox: [59.615314, 17.844289, 59.629686, 17.872711], lokalt: 'http://localhost:5230/', mapp: './marsta/', etikett: 'right' },
+  { id: 'steninge', namn: 'Steningehöjden och Steninge slottsby', text: 'Skolvägar och trafik. En ny förskola planeras intill platser som elever har markerat som dåliga. 5 stopp.',
+    center: [59.615, 17.799], bbox: [59.606915, 17.783016, 59.623085, 17.814984], lokalt: 'http://localhost:5231/', mapp: './steninge/', etikett: 'bottom' },
+  { id: 'valsta', namn: 'Valsta', text: 'Kulturhuset Mimer vid torget invigs 19 december 2026. Planen vill ge liv och ögon mot torget. 5 stopp i trygghetsvandringen.',
+    center: [59.6175, 17.8285], bbox: [59.610314, 17.814291, 59.624686, 17.842709], lokalt: 'http://localhost:5232/', mapp: './valsta/', etikett: 'top' },
+  { id: 'sigtuna', namn: 'Sigtuna stad', text: 'Stadskärnan, Hällsboskogen och Granitvägen. Flera nya bostadsplaner, och två av dem föreslår åtgärder för trygghet. 5 stopp i trygghetsvandringen.',
+    center: [59.6225, 17.731], bbox: [59.610822, 17.707907, 59.634178, 17.754093], lokalt: 'http://localhost:5233/', mapp: './sigtuna/', etikett: 'left' },
+];
+const lokal = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
+const lank = o => lokal ? o.lokalt : o.mapp;
+
+const karta = L.map('karta', { scrollWheelZoom: false, attributionControl: true }).setView([59.62, 17.82], 11);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(karta);
+
+const kortEl = document.getElementById('kort'), rutor = {};
+const markera = (id, pa) => {
+  rutor[id]?.setStyle({ weight: pa ? 4 : 2, fillOpacity: pa ? .35 : .2 });
+  document.querySelector(`.omrade[data-id="${id}"]`)?.classList.toggle('aktiv', pa);
+};
+for (const o of OMRADEN) {
+  const [s, w, n, e] = o.bbox;
+  const ruta = L.rectangle([[s, w], [n, e]], { color: '#005A99', weight: 2, fillColor: '#2B6BAB', fillOpacity: .2 }).addTo(karta);
+  ruta.bindTooltip(o.namn, { permanent: true, direction: o.etikett || 'top', className: 'namn' });
+  ruta.on('click', () => location.href = lank(o));
+  ruta.on('mouseover', () => markera(o.id, true)); ruta.on('mouseout', () => markera(o.id, false));
+  rutor[o.id] = ruta;
+  // SIGTUNA: två val per område. "Gå rundan" startar trygghetsvandringen direkt (?tur, se app.js), "Utforska fritt" öppnar kartan.
+  const kort = document.createElement('div');
+  kort.className = 'omrade'; kort.dataset.id = o.id;
+  kort.innerHTML = `<b></b><p></p><div class="knappar"><a class="tur">Gå rundan →</a><a class="fritt">Utforska fritt</a></div>`;
+  kort.querySelector('b').textContent = o.namn; kort.querySelector('p').textContent = o.text;
+  kort.querySelector('a.tur').href = lank(o) + '?tur';
+  kort.querySelector('a.fritt').href = lank(o);
+  kort.onmouseenter = () => markera(o.id, true); kort.onmouseleave = () => markera(o.id, false);
+  kort.addEventListener('focusin', () => markera(o.id, true)); kort.addEventListener('focusout', () => markera(o.id, false));
+  kortEl.append(kort);
+}
+const allt = L.latLngBounds(OMRADEN.flatMap(o => [[o.bbox[0], o.bbox[1]], [o.bbox[2], o.bbox[3]]])).pad(0.15);
+const passa = () => { karta.invalidateSize(); karta.fitBounds(allt); };
+passa(); addEventListener('load', passa); addEventListener('resize', passa);
+</script>
+</body>
+</html>
