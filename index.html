@@ -20,8 +20,7 @@
   .grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: start; }
   #karta { height: 440px; border-radius: 14px; border: 1px solid var(--ljusbla); background: #fff; }
   .lista { display: flex; flex-direction: column; gap: 14px; }
-  .lista h2 { font-size: 13px; letter-spacing: .08em; color: var(--text2); font-weight: 600; margin: 0; }
-  .omrade { background: #fff; border: 1px solid var(--ljusbla); border-radius: 14px; padding: 16px 18px; transition: border-color .15s, transform .15s; }
+  .omradesrubrik { font-size: 13px; letter-spacing: .08em; color: var(--text2); font-weight: 600; margin: 0 0 12px; }  .omrade { background: #fff; border: 1px solid var(--ljusbla); border-radius: 14px; padding: 16px 18px; transition: border-color .15s, transform .15s; }
   .omrade:hover, .omrade:focus-within, .omrade.aktiv { border-color: var(--bla2); transform: translateY(-1px); }
   .omrade b { display: block; color: var(--bla); font-size: 17px; margin-bottom: 4px; }
   .omrade p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text2); }
@@ -42,12 +41,12 @@
 <main>
   <p class="over">SIGTUNA – PROTOTYPSKISS AV ICONSOF</p>
   <h1>Digital trygghetsvandring</h1>
-  <p class="ingress">Trygghet och planering på samma karta. Översiktsplaneraren och trygghets- och säkerhetssamordnaren kan se var deras frågor möts, och gå en trygghetsvandring i 3D.</p>
-
+  <p class="ingress">Följ en trygghetsvandring i 3D och se hur trygghetsfrågor hänger ihop med kommunens planering.</p>
+  <h2>VÄLJ OMRÅDE</h2>
   <div class="grid">
     <div id="karta" role="img" aria-label="Karta över Sigtuna kommun med områdena markerade"></div>
     <div class="lista">
-      <h2>VÄLJ OMRÅDE</h2>
+      <h2 class="omradesrubrik">VÄLJ OMRÅDE</h2>
       <div id="kort"></div>
     </div>
   </div>
