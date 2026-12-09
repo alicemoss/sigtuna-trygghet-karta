@@ -35,6 +35,17 @@
   footer { margin-top: 32px; font-size: 12.5px; color: var(--text2); line-height: 1.6; }
   .leaflet-tooltip.namn { font-family: 'Open Sans', sans-serif; font-weight: 600; color: var(--bla); border-color: var(--ljusbla); }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } #karta { height: 320px; } main { padding-top: 28px; } }
+  /* Kompakt områdeslista */
+  #kort { display: grid; gap: 8px; }
+  .omrade { padding: 10px 14px; }
+  .omrade b { margin-bottom: 2px; }
+  .omrade .knappar { margin-top: 6px; }
+  .omrade .knappar a { padding: 5px 10px; }
+
+  @media (min-width: 761px) {
+    .grid { align-items: stretch; }
+    #karta { height: auto; min-height: 380px; }
+  }
 </style>
 </head>
 <body>
