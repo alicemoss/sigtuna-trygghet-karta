@@ -53,11 +53,10 @@
   <p class="over">SIGTUNA – PROTOTYPSKISS AV ICONSOF</p>
   <h1>Digital trygghetsvandring</h1>
   <p class="ingress">Följ en trygghetsvandring i 3D och se hur trygghetsfrågor hänger ihop med kommunens planering.</p>
-  <h2>VÄLJ OMRÅDE</h2>
+  <h2 class="omradesrubrik">VÄLJ OMRÅDE</h2>
   <div class="grid">
     <div id="karta" role="img" aria-label="Karta över Sigtuna kommun med områdena markerade"></div>
     <div class="lista">
-      <h2 class="omradesrubrik">VÄLJ OMRÅDE</h2>
       <div id="kort"></div>
     </div>
   </div>
@@ -75,7 +74,7 @@ const OMRADEN = [
     center: [59.6225, 17.8585], bbox: [59.615314, 17.844289, 59.629686, 17.872711], lokalt: 'http://localhost:5230/', mapp: './marsta/', etikett: 'right' },
   { id: 'steninge', namn: 'Steningehöjden och Steninge slottsby', text: 'Skolvägar och trafik. En ny förskola planeras intill platser som elever har markerat som dåliga. 5 stopp.',
     center: [59.615, 17.799], bbox: [59.606915, 17.783016, 59.623085, 17.814984], lokalt: 'http://localhost:5231/', mapp: './steninge/', etikett: 'bottom' },
-  { id: 'valsta', namn: 'Valsta', text: 'Kulturhuset Mimer vid torget invigs 19 december 2026. Planen vill ge liv och ögon mot torget. 5 stopp i trygghetsvandringen.',
+  { id: 'valsta', namn: 'Valsta', text: 'Kulturhuset Mimer vid torget invigs 19 december 2026. Planen vill ge liv och ögon mot torget. 6 stopp i trygghetsvandringen.',
     center: [59.6175, 17.8285], bbox: [59.610314, 17.814291, 59.624686, 17.842709], lokalt: 'http://localhost:5232/', mapp: './valsta/', etikett: 'top' },
   { id: 'sigtuna', namn: 'Sigtuna stad', text: 'Stadskärnan, Hällsboskogen och Granitvägen. Flera nya bostadsplaner, och två av dem föreslår åtgärder för trygghet. 5 stopp i trygghetsvandringen.',
     center: [59.6225, 17.731], bbox: [59.610822, 17.707907, 59.634178, 17.754093], lokalt: 'http://localhost:5233/', mapp: './sigtuna/', etikett: 'left' },
