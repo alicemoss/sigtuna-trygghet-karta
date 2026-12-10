@@ -5,7 +5,7 @@
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sigtuna – digital trygghetsvandring (prototyp)</title>
+<title>Sigtuna – digital trygghetsvandring (prototypskiss)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -16,11 +16,19 @@
   main { max-width: 1080px; margin: 0 auto; padding: 40px 20px 32px; }
   .over { font-size: 12px; letter-spacing: .08em; color: var(--rosa); font-weight: 600; margin: 0 0 8px; }
   h1 { color: var(--bla); font-size: clamp(28px, 4.5vw, 40px); line-height: 1.2; margin: 0 0 10px; }
-  .ingress { font-size: 17px; line-height: 1.6; color: var(--text2); max-width: 680px; margin: 0 0 28px; }
+  .ingress { font-size: 17px; line-height: 1.6; color: var(--text2); max-width: 680px; margin: 0 0 22px; }
+  .proto { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #fff; border: 1px solid var(--ljusbla); color: var(--text2); letter-spacing: 0; font-weight: 600; font-size: 11.5px; vertical-align: 1px; }
+  .om { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0 0 28px; max-width: 720px; }
+  .om > div { background: #fff; border: 1px solid var(--ljusbla); border-radius: 14px; padding: 14px 16px; }
+  .om h3 { margin: 0 0 4px; font-size: 15px; color: var(--bla); }
+  .om p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text2); }
+  .om p + p { margin-top: 6px; }
+  @media (max-width: 760px) { .om { grid-template-columns: 1fr; } }
   .grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: start; }
   #karta { height: 440px; border-radius: 14px; border: 1px solid var(--ljusbla); background: #fff; }
   .lista { display: flex; flex-direction: column; gap: 14px; }
-  .omradesrubrik { font-size: 13px; letter-spacing: .08em; color: var(--text2); font-weight: 600; margin: 0 0 12px; }  .omrade { background: #fff; border: 1px solid var(--ljusbla); border-radius: 14px; padding: 16px 18px; transition: border-color .15s, transform .15s; }
+  .omradesrubrik{ font-size: 13px; letter-spacing: .08em; color: var(--text2); font-weight: 600; margin: 0; }
+  .omrade { background: #fff; border: 1px solid var(--ljusbla); border-radius: 14px; padding: 16px 18px; transition: border-color .15s, transform .15s; }
   .omrade:hover, .omrade:focus-within, .omrade.aktiv { border-color: var(--bla2); transform: translateY(-1px); }
   .omrade b { display: block; color: var(--bla); font-size: 17px; margin-bottom: 4px; }
   .omrade p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text2); }
@@ -29,31 +37,18 @@
   .omrade .knappar a.tur { background: var(--bla2); color: #fff; }
   .omrade .knappar a.fritt { color: var(--bla2); background: #fff; }
   .omrade .knappar a:hover, .omrade .knappar a:focus-visible { filter: brightness(1.1); outline: 2px solid var(--bla); outline-offset: 1px; }
-  .savetvi { margin: 24px 0 0; }
-  .savetvi a { display: inline-block; font-size: 15px; font-weight: 600; color: var(--bla2); text-decoration: none; background: #fff; border: 1px solid var(--ljusbla); border-radius: 10px; padding: 10px 14px; }
-  .savetvi a:hover, .savetvi a:focus-visible { border-color: var(--bla2); }
   footer { margin-top: 32px; font-size: 12.5px; color: var(--text2); line-height: 1.6; }
   .leaflet-tooltip.namn { font-family: 'Open Sans', sans-serif; font-weight: 600; color: var(--bla); border-color: var(--ljusbla); }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } #karta { height: 320px; } main { padding-top: 28px; } }
-  /* Kompakt områdeslista */
-  #kort { display: grid; gap: 8px; }
-  .omrade { padding: 10px 14px; }
-  .omrade b { margin-bottom: 2px; }
-  .omrade .knappar { margin-top: 6px; }
-  .omrade .knappar a { padding: 5px 10px; }
-
-  @media (min-width: 761px) {
-    .grid { align-items: stretch; }
-    #karta { height: auto; min-height: 380px; }
-  }
 </style>
 </head>
 <body>
 <main>
-  <p class="over">SIGTUNA – PROTOTYPSKISS AV ICONSOF</p>
+  <p class="over">SIGTUNA <span class="proto">Prototypskiss av ICONSOF</span></p>
   <h1>Digital trygghetsvandring</h1>
   <p class="ingress">Följ en trygghetsvandring i 3D och se hur trygghetsfrågor hänger ihop med kommunens planering.</p>
-  <h2 class="omradesrubrik">VÄLJ OMRÅDE</h2>
+
+    <h2 class="omradesrubrik">VÄLJ OMRÅDE</h2>
   <div class="grid">
     <div id="karta" role="img" aria-label="Karta över Sigtuna kommun med områdena markerade"></div>
     <div class="lista">
@@ -61,8 +56,7 @@
     </div>
   </div>
 
-
-  <footer>Prototyp framtagen av ICONSOF. Inte Sigtuna kommuns officiella webbplats. Bygger på öppna data från Sigtuna kommun, OpenStreetMap och offentliga dokument. Varje område visar sina källor under fliken Källor. Karta © OpenStreetMap-bidragsgivare.</footer>
+  <footer>Prototypskiss av ICONSOF. Senast uppdaterad 10 december 2026. Inte en tjänst från Sigtuna kommun. Öppna data från Sigtuna kommun och OpenStreetMap. Karta © OpenStreetMap-bidragsgivare.</footer>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -70,19 +64,19 @@
 // Områdena. lokalt = adressen när sidan körs på datorn (python3 sustainable.py site <område> --port …),
 // mapp = undermappen när allt publiceras tillsammans (till exempel /marsta/).
 const OMRADEN = [
-  { id: 'marsta', namn: 'Märsta centrum och station', text: 'Stationen, centrum och de nya husen vid Sätuna. 5 stopp i trygghetsvandringen.',
+  { id: 'marsta', namn: 'Märsta centrum och station', kort: 'Märsta', text: 'Stationen, centrum och de nya husen vid Sätuna.',
     center: [59.6225, 17.8585], bbox: [59.615314, 17.844289, 59.629686, 17.872711], lokalt: 'http://localhost:5230/', mapp: './marsta/', etikett: 'right' },
-  { id: 'steninge', namn: 'Steningehöjden och Steninge slottsby', text: 'Skolvägar och trafik. En ny förskola planeras intill platser som elever har markerat som dåliga. 5 stopp.',
+  { id: 'steninge', namn: 'Steningehöjden och Steninge slottsby', kort: 'Steninge', text: 'Skolvägar, trafik och en ny förskola.',
     center: [59.615, 17.799], bbox: [59.606915, 17.783016, 59.623085, 17.814984], lokalt: 'http://localhost:5231/', mapp: './steninge/', etikett: 'bottom' },
-  { id: 'valsta', namn: 'Valsta', text: 'Kulturhuset Mimer vid torget invigs 19 december 2026. Planen vill ge liv och ögon mot torget. 6 stopp i trygghetsvandringen.',
+  { id: 'valsta', namn: 'Valsta', kort: 'Valsta', text: 'Torget och kulturhuset Mimer.',
     center: [59.6175, 17.8285], bbox: [59.610314, 17.814291, 59.624686, 17.842709], lokalt: 'http://localhost:5232/', mapp: './valsta/', etikett: 'top' },
-  { id: 'sigtuna', namn: 'Sigtuna stad', text: 'Stadskärnan, Hällsboskogen och Granitvägen. Flera nya bostadsplaner, och två av dem föreslår åtgärder för trygghet. 5 stopp i trygghetsvandringen.',
+  { id: 'sigtuna', namn: 'Sigtuna stad', kort: 'Sigtuna stad', text: 'Stadskärnan, Hällsboskogen och Granitvägen.',
     center: [59.6225, 17.731], bbox: [59.610822, 17.707907, 59.634178, 17.754093], lokalt: 'http://localhost:5233/', mapp: './sigtuna/', etikett: 'left' },
 ];
 const lokal = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
 const lank = o => lokal ? o.lokalt : o.mapp;
 
-const karta = L.map('karta', { scrollWheelZoom: false, attributionControl: true }).setView([59.62, 17.82], 11);
+const karta = L.map('karta', { scrollWheelZoom: false, attributionControl: true, zoomSnap: 0.25 }).setView([59.62, 17.82], 11);   // zoomSnap: kan zooma in närmare än hela steg
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(karta);
 
 const kortEl = document.getElementById('kort'), rutor = {};
@@ -93,7 +87,9 @@ const markera = (id, pa) => {
 for (const o of OMRADEN) {
   const [s, w, n, e] = o.bbox;
   const ruta = L.rectangle([[s, w], [n, e]], { color: '#005A99', weight: 2, fillColor: '#2B6BAB', fillOpacity: .2 }).addTo(karta);
-  ruta.bindTooltip(o.namn, { permanent: true, direction: o.etikett || 'top', className: 'namn' });
+  // SIGTUNA: korta namn på kartan, placerade vid rutans kant (inte i mitten), så att de inte täcker rutorna.
+  const kant = { top: [n, (w + e) / 2], bottom: [s, (w + e) / 2], left: [(s + n) / 2, w], right: [(s + n) / 2, e] }[o.etikett || 'top'];
+  L.tooltip({ permanent: true, direction: o.etikett || 'top', className: 'namn' }).setLatLng(kant).setContent(o.kort || o.namn).addTo(karta);
   ruta.on('click', () => location.href = lank(o));
   ruta.on('mouseover', () => markera(o.id, true)); ruta.on('mouseout', () => markera(o.id, false));
   rutor[o.id] = ruta;
@@ -108,8 +104,8 @@ for (const o of OMRADEN) {
   kort.addEventListener('focusin', () => markera(o.id, true)); kort.addEventListener('focusout', () => markera(o.id, false));
   kortEl.append(kort);
 }
-const allt = L.latLngBounds(OMRADEN.flatMap(o => [[o.bbox[0], o.bbox[1]], [o.bbox[2], o.bbox[3]]])).pad(0.15);
-const passa = () => { karta.invalidateSize(); karta.fitBounds(allt); };
+const allt = L.latLngBounds(OMRADEN.flatMap(o => [[o.bbox[0], o.bbox[1]], [o.bbox[2], o.bbox[3]]]));
+const passa = () => { karta.invalidateSize(); karta.fitBounds(allt, { paddingTopLeft: [95, 30], paddingBottomRight: [75, 40] }); };   // plats för etiketterna vid kanterna
 passa(); addEventListener('load', passa); addEventListener('resize', passa);
 </script>
 </body>
